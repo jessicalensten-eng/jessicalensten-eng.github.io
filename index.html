@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  KURULUM REHBERİ — Düzenlemeden önce oku!
+  ============================================================
+  ADIM 1 — Mağaza adını değiştir:
+    "PokeVault" ifadesini Ctrl+H ile kendi adınla değiştir.
+
+  ADIM 2 — Payhip ürün linklerini ekle:
+    Aşağıdaki href="PAYHIP_URUN_LINK_1" gibi yerlere
+    kendi Payhip ürün linklerini yapıştır.
+    Payhip linkin şu formatta: https://payhip.com/b/XXXXX
+
+  ADIM 3 — Ürün adlarını, fiyatları ve açıklamaları düzenle.
+
+  ADIM 4 — Dosyayı "index.html" olarak kaydet.
+
+  ADIM 5 — GitHub Pages veya Netlify'a yükle (ücretsiz).
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokeVault – Digital Collection Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #4F8EF7;
+    --blue-light: #EBF2FF;
+    --blue-pale: #F5F9FF;
+    --yellow: #FFD94A;
+    --yellow-light: #FFF8D6;
+    --red: #FF5A5A;
+    --green: #3FCF8E;
+    --dark: #1A1D2E;
+    --mid: #5A6079;
+    --muted: #9DA3B8;
+    --border: #E8ECF5;
+    --bg: #F8FAFF;
+    --white: #FFFFFF;
+    --card-shadow: 0 2px 16px rgba(79,142,247,0.08);
+    --card-shadow-hover: 0 8px 32px rgba(79,142,247,0.18);
+    --heading: 'Nunito', sans-serif;
+    --body: 'Plus Jakarta Sans', sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,250,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6%; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--heading); font-size: 22px; font-weight: 800;
+    color: var(--dark); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); display: inline-block; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-cta {
+    background: var(--blue); color: #fff;
+    font-family: var(--body); font-size: 13px; font-weight: 600;
+    padding: 10px 22px; border-radius: 50px; text-decoration: none;
+    transition: all 0.2s; box-shadow: 0 4px 14px rgba(79,142,247,0.3);
+  }
+  .nav-cta:hover { background: #3a7de8; transform: translateY(-1px); }
+
+  .hero-wrap { background: var(--white); }
+  .hero {
+    padding: 5rem 6% 4rem; display: grid;
+    grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 4rem; max-width: 1200px; margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 50px; margin-bottom: 1.25rem;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+  .hero h1 {
+    font-family: var(--heading); font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1; color: var(--dark); margin-bottom: 1.25rem;
+  }
+  .hero h1 .accent { color: var(--blue); position: relative; }
+  .hero h1 .accent::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+    height: 4px; background: var(--yellow); border-radius: 2px; z-index: -1;
+  }
+
+  .hero-desc { font-size: 16px; color: var(--mid); max-width: 420px; margin-bottom: 2rem; line-height: 1.75; }
+
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    font-family: var(--body); font-size: 14px; font-weight: 600;
+    padding: 13px 26px; border-radius: 50px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(79,142,247,0.3);
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #3a7de8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,142,247,0.35); }
+
+  .btn-ghost {
+    background: var(--white); color: var(--dark);
+    font-family: var(--body); font-size: 14px; font-weight: 600;
+    padding: 13px 26px; border-radius: 50px; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--border); transition: all 0.2s; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  .hero-trust { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .trust-avatars { display: flex; }
+  .trust-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--white); margin-right: -8px;
+    font-family: var(--heading); font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .ta1{background:#4F8EF7} .ta2{background:#3FCF8E} .ta3{background:#FF5A5A} .ta4{background:#FFD94A;color:var(--dark)}
+  .trust-stars { color: var(--yellow); font-size: 13px; }
+
+  .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+
+  .visual-main-card {
+    background: var(--white); border-radius: var(--radius-xl);
+    padding: 24px; box-shadow: var(--card-shadow-hover);
+    border: 1px solid var(--border);
+  }
+  .visual-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .visual-card-title { font-family: var(--heading); font-size: 15px; font-weight: 700; color: var(--dark); }
+  .visual-badge { background: var(--blue-light); color: var(--blue); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+  .visual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+
+  .v-card {
+    aspect-ratio: 2/3; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--bg); display: flex; align-items: center; justify-content: center;
+  }
+  .v-card-inner { width: 55%; height: 55%; border-radius: 4px; background: var(--border); }
+  .v-card.b { background: var(--blue-light); border-color: #c5d9fd; }
+  .v-card.b .v-card-inner { background: #a8c6fb; }
+  .v-card.y { background: var(--yellow-light); border-color: #ffe9a0; }
+  .v-card.y .v-card-inner { background: #ffd94a; }
+  .v-card.r { background: #FFF0F0; border-color: #ffc5c5; }
+  .v-card.r .v-card-inner { background: #ffaaaa; }
+  .v-card.g { background: #EDFAF3; border-color: #b0ecd1; }
+  .v-card.g .v-card-inner { background: #3FCF8E; opacity: 0.6; }
+
+  .visual-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .visual-price { font-family: var(--heading); font-size: 22px; font-weight: 800; color: var(--dark); }
+  .visual-price small { font-family: var(--body); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .visual-dl-btn {
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+    padding: 9px 18px; border-radius: 50px; text-decoration: none;
+  }
+  .visual-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mini-info-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px; box-shadow: var(--card-shadow);
+  }
+  .mini-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .icon-blue { background: var(--blue-light); }
+  .icon-yellow { background: var(--yellow-light); }
+  .mini-info-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .mini-info-val { font-family: var(--heading); font-size: 14px; font-weight: 700; color: var(--dark); }
+
+  .stats-row {
+    display: flex; justify-content: center;
+    background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-item { padding: 1.75rem 3rem; text-align: center; border-right: 1px solid var(--border); flex: 1; min-width: 160px; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: var(--heading); font-size: 2rem; font-weight: 800; color: var(--blue); display: block; line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .section { padding: 5rem 6%; max-width: 1200px; margin: 0 auto; }
+  .section-wide { padding: 5rem 6%; }
+
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .pill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 50px; margin-bottom: 1rem;
+  }
+  .section-title { font-family: var(--heading); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; color: var(--dark); line-height: 1.15; }
+  .section-desc { font-size: 15px; color: var(--mid); max-width: 480px; margin: 0.75rem auto 0; line-height: 1.7; }
+
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .product-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden; transition: all 0.25s; cursor: pointer;
+  }
+  .product-card:hover { border-color: var(--blue); box-shadow: var(--card-shadow-hover); transform: translateY(-5px); }
+  .product-card.featured { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(79,142,247,0.12); }
+
+  .product-img { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; }
+  .img-blue { background: var(--blue-pale); }
+  .img-yellow { background: var(--yellow-light); }
+  .img-green { background: #EDFAF3; }
+
+  .product-img-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; max-width: 220px; }
+  .p-card { aspect-ratio: 2/3; border-radius: 6px; border: 1.5px solid var(--border); background: var(--white); }
+  .p-card.pb { background: var(--blue-light); border-color: #c5d9fd; }
+  .p-card.py { background: var(--yellow-light); border-color: #ffe9a0; }
+  .p-card.pr { background: #FFF0F0; border-color: #ffc5c5; }
+  .p-card.pg { background: #EDFAF3; border-color: #b0ecd1; }
+
+  .product-badge { position: absolute; top: 12px; left: 12px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+  .badge-hot { background: #FF5A5A; color: #fff; }
+  .badge-new { background: var(--blue); color: #fff; }
+
+  .product-body { padding: 1.25rem; }
+  .product-type-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .product-type { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .star-row { color: var(--yellow); font-size: 12px; letter-spacing: 1px; }
+  .product-name { font-family: var(--heading); font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.3; }
+  .product-desc { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 1.1rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .product-price { font-family: var(--heading); font-size: 1.4rem; font-weight: 800; color: var(--dark); }
+  .product-price small { font-family: var(--body); font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+
+  .btn-buy {
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+    padding: 9px 18px; border-radius: 50px; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block; transition: all 0.2s;
+  }
+  .btn-buy:hover { background: #3a7de8; transform: scale(1.03); }
+
+  .bundle-section { padding: 0 6% 5rem; }
+  .bundle-banner {
+    background: linear-gradient(135deg, #EBF2FF 0%, #F5F9FF 60%, #FFF8D6 100%);
+    border: 1.5px solid var(--border); border-radius: var(--radius-xl);
+    padding: 3.5rem 4rem; display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 3rem; position: relative; overflow: hidden;
+  }
+  .bundle-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--dark); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 50px; margin-bottom: 1rem; }
+  .bundle-title { font-family: var(--heading); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 0.75rem; }
+  .bundle-desc { font-size: 14px; color: var(--mid); max-width: 480px; line-height: 1.7; margin-bottom: 1.5rem; }
+  .bundle-includes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.75rem; }
+  .include-chip { display: flex; align-items: center; gap: 6px; background: var(--white); border: 1px solid var(--border); border-radius: 50px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: var(--dark); }
+  .chip-check { color: var(--green); font-size: 13px; }
+  .bundle-price-block { text-align: center; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 2.5rem; flex-shrink: 0; box-shadow: var(--card-shadow); }
+  .bundle-price-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .bundle-price { font-family: var(--heading); font-size: 3rem; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 4px; }
+  .bundle-price-note { font-size: 12px; color: var(--muted); margin-bottom: 1.25rem; }
+  .btn-bundle { background: var(--blue); color: #fff; font-family: var(--body); font-size: 13px; font-weight: 700; padding: 12px 24px; border-radius: 50px; text-decoration: none; display: block; text-align: center; transition: all 0.2s; box-shadow: 0 4px 14px rgba(79,142,247,0.3); white-space: nowrap; }
+  .btn-bundle:hover { background: #3a7de8; transform: translateY(-2px); }
+
+  .steps-bg { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .step { padding: 2.5rem 2rem; border-right: 1px solid var(--border); position: relative; }
+  .step:last-child { border-right: none; }
+  .step-num-wrap { width: 44px; height: 44px; border-radius: 12px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .step-num { font-family: var(--heading); font-size: 18px; font-weight: 800; color: var(--blue); }
+  .step-title { font-family: var(--heading); font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .step-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+  .step-arrow { position: absolute; top: 2.5rem; right: -14px; width: 28px; height: 28px; background: var(--white); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--blue); z-index: 1; }
+  .step:last-child .step-arrow { display: none; }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .testimonial { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; transition: box-shadow 0.2s; }
+  .testimonial:hover { box-shadow: var(--card-shadow-hover); }
+  .t-stars { color: var(--yellow); font-size: 15px; letter-spacing: 2px; margin-bottom: 0.75rem; }
+  .t-text { font-size: 14px; color: var(--dark); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 10px; }
+  .t-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--heading); font-size: 13px; font-weight: 700; }
+  .av1{background:var(--blue-light);color:var(--blue)} .av2{background:#EDFAF3;color:var(--green)} .av3{background:var(--yellow-light);color:#b07a00}
+  .t-name { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .t-detail { font-size: 11px; color: var(--muted); }
+
+  .faq-bg { background: var(--blue-pale); }
+  .faq-list { max-width: 680px; margin: 0 auto; }
+  .faq-item { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; }
+  .faq-item.open { border-color: var(--blue); }
+  .faq-q { font-family: var(--heading); font-size: 15px; font-weight: 700; color: var(--dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; user-select: none; }
+  .faq-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 300; flex-shrink: 0; transition: transform 0.2s, background 0.2s; line-height: 1; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; }
+  .faq-a { font-size: 14px; color: var(--mid); line-height: 1.75; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 1.25rem; }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.25rem 1.1rem; }
+
+  .cta-section { background: var(--blue); padding: 6rem 6%; text-align: center; }
+  .cta-title { font-family: var(--heading); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 1rem; }
+  .cta-desc { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 420px; margin: 0 auto 2rem; line-height: 1.7; }
+  .btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--blue); font-family: var(--body); font-size: 14px; font-weight: 700; padding: 14px 32px; border-radius: 50px; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  footer { background: var(--dark); padding: 2.5rem 6%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: var(--heading); font-size: 18px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .footer-note { font-size: 12px; color: #5A6079; }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+  .footer-links a { font-size: 12px; color: #5A6079; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--blue); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .fu { animation: fadeUp 0.55s ease forwards; }
+  .d1{animation-delay:0.05s;opacity:0} .d2{animation-delay:0.15s;opacity:0} .d3{animation-delay:0.25s;opacity:0} .d4{animation-delay:0.38s;opacity:0} .d5{animation-delay:0.5s;opacity:0}
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 5% 2rem; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    nav .nav-links { display: none; }
+    .bundle-banner { grid-template-columns: 1fr; padding: 2rem; }
+    footer { flex-direction: column; text-align: center; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo"><span class="logo-dot"></span>PokeVault</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#products" class="nav-cta">Shop Now →</a>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="hero-tag fu d1"><span class="hero-tag-dot"></span>Digital Downloads · Instant Delivery</div>
+      <h1 class="fu d2">The <span class="accent">smarter</span> way to organize your Pokémon collection.</h1>
+      <p class="hero-desc fu d3">Printable placeholder images and checklists for serious collectors. Download, print, and organize in minutes.</p>
+      <div class="hero-btns fu d4">
+        <a href="#products" class="btn-primary">Browse Products →</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+      <div class="hero-trust fu d5">
+        <div class="trust-avatars">
+          <div class="trust-avatar ta1">JM</div>
+          <div class="trust-avatar ta2">SC</div>
+          <div class="trust-avatar ta3">TR</div>
+          <div class="trust-avatar ta4">AK</div>
+        </div>
+        <div>
+          <div class="trust-stars">★★★★★</div>
+          <span>Loved by 500+ collectors</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fu d3">
+      <div class="visual-main-card">
+        <div class="visual-card-header">
+          <div class="visual-card-title">Ascended Heroes Bundle</div>
+          <span class="visual-badge">Best Seller</span>
+        </div>
+        <div class="visual-grid">
+          <div class="v-card b"><div class="v-card-inner"></div></div>
+          <div class="v-card y"><div class="v-card-inner"></div></div>
+          <div class="v-card r"><div class="v-card-inner"></div></div>
+          <div class="v-card g"><div class="v-card-inner"></div></div>
+          <div class="v-card"><div class="v-card-inner"></div></div>
+          <div class="v-card b"><div class="v-card-inner"></div></div>
+          <div class="v-card y"><div class="v-card-inner"></div></div>
+          <div class="v-card r"><div class="v-card-inner"></div></div>
+        </div>
+        <div class="visual-card-footer">
+          <div class="visual-price">$4.99 <small>one-time</small></div>
+          <a href="#products" class="visual-dl-btn">↓ Download</a>
+        </div>
+      </div>
+      <div class="visual-row">
+        <div class="mini-info-card">
+          <div class="mini-icon icon-blue">⚡</div>
+          <div><div class="mini-info-label">Delivery</div><div class="mini-info-val">Instant</div></div>
+        </div>
+        <div class="mini-info-card">
+          <div class="mini-icon icon-yellow">⭐</div>
+          <div><div class="mini-info-label">Rating</div><div class="mini-info-val">4.9 / 5.0</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Happy Collectors</span></div>
+  <div class="stat-item"><span class="stat-num">4.9★</span><span class="stat-label">Average Rating</span></div>
+  <div class="stat-item"><span class="stat-num">Instant</span><span class="stat-label">Digital Delivery</span></div>
+  <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Print Ready</span></div>
+</div>
+
+<div class="section" id="products">
+  <div class="section-header">
+    <div class="pill-tag">✦ Digital Downloads</div>
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-desc">Professional printable tools designed for Pokémon collectors who take their binders seriously.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card featured">
+      <div class="product-img img-blue">
+        <div class="product-img-grid">
+          <div class="p-card pb"></div><div class="p-card py"></div><div class="p-card pr"></div><div class="p-card pb"></div><div class="p-card pg"></div>
+          <div class="p-card"></div><div class="p-card py"></div><div class="p-card pb"></div><div class="p-card pr"></div><div class="p-card pg"></div>
+        </div>
+        <span class="product-badge badge-hot">🔥 Best Seller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-type-row"><span class="product-type">Placeholder + Checklist</span><span class="star-row">★★★★★</span></div>
+        <div class="product-name">Ascended Heroes – Full Bundle</div>
+        <div class="product-desc">Complete placeholder images for every card + a printable checklist. Everything you need in one download.</div>
+        <div class="product-footer">
+          <div class="product-price">$4.99 <small>one-time</small></div>
+          <a href="PAYHIP_URUN_LINK_1" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img img-yellow">
+        <div class="product-img-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="p-card py"></div><div class="p-card"></div><div class="p-card py"></div>
+          <div class="p-card"></div><div class="p-card py"></div><div class="p-card"></div>
+        </div>
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <div class="product-type-row"><span class="product-type">Checklist Only</span><span class="star-row">★★★★★</span></div>
+        <div class="product-name">Ascended Heroes – Checklist PDF</div>
+        <div class="product-desc">A clean, printable checklist to track every card. Mark what you own, need, or want to trade.</div>
+        <div class="product-footer">
+          <div class="product-price">$1.99 <small>one-time</small></div>
+          <a href="PAYHIP_URUN_LINK_2" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img img-green">
+        <div class="product-img-grid">
+          <div class="p-card pg"></div><div class="p-card pb"></div><div class="p-card pg"></div><div class="p-card"></div><div class="p-card pg"></div>
+          <div class="p-card pb"></div><div class="p-card"></div><div class="p-card pg"></div><div class="p-card pb"></div><div class="p-card pg"></div>
+        </div>
+        <span class="product-badge badge-new">New</span>
+      </div>
+      <div class="product-body">
+        <div class="product-type-row"><span class="product-type">Placeholder Pack</span><span class="star-row">★★★★★</span></div>
+        <div class="product-name">Ascended Heroes – Placeholder Images</div>
+        <div class="product-desc">High-res placeholder visuals for every card in the set. Fits standard 9-pocket binder sleeves perfectly.</div>
+        <div class="product-footer">
+          <div class="product-price">$3.99 <small>one-time</small></div>
+          <a href="PAYHIP_URUN_LINK_3" class="btn-buy">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bundle-section">
+  <div class="bundle-banner">
+    <div>
+      <div class="bundle-tag">⭐ Best Value</div>
+      <div class="bundle-title">Get the Complete Bundle and save more.</div>
+      <div class="bundle-desc">Everything you need to organize your Ascended Heroes collection — placeholder images for every card plus the full tracking checklist, delivered instantly to your inbox.</div>
+      <div class="bundle-includes">
+        <div class="include-chip"><span class="chip-check">✓</span> All placeholder images</div>
+        <div class="include-chip"><span class="chip-check">✓</span> Full checklist PDF</div>
+        <div class="include-chip"><span class="chip-check">✓</span> Instant download</div>
+        <div class="include-chip"><span class="chip-check">✓</span> 9-pocket binder ready</div>
+        <div class="include-chip"><span class="chip-check">✓</span> Print unlimited copies</div>
+      </div>
+      <a href="PAYHIP_BUNDLE_LINK" class="btn-primary">Get the Bundle — $4.99 →</a>
+    </div>
+    <div class="bundle-price-block">
+      <div class="bundle-price-label">One-Time Price</div>
+      <div class="bundle-price">$4.99</div>
+      <div class="bundle-price-note">No subscription ever.</div>
+      <a href="PAYHIP_BUNDLE_LINK" class="btn-bundle">Download Now →</a>
+    </div>
+  </div>
+</div>
+
+<div class="steps-bg" id="how">
+  <div class="section">
+    <div class="section-header">
+      <div class="pill-tag">Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-desc">From purchase to organized binder in minutes — no accounts, no subscriptions, no wait.</p>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">01</div></div>
+      <div class="step-title">Purchase</div>
+      <div class="step-desc">Choose your product and complete a secure one-time payment. No account required.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">02</div></div>
+      <div class="step-title">Get Your Link</div>
+      <div class="step-desc">A Google Drive download link lands in your inbox instantly after purchase.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">03</div></div>
+      <div class="step-title">Print at Home</div>
+      <div class="step-desc">Print on standard A4 or Letter paper at home or at any print shop.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="step">
+      <div class="step-num-wrap"><div class="step-num">04</div></div>
+      <div class="step-title">Organize</div>
+      <div class="step-desc">Slip placeholders into your 9-pocket sleeves and track your collection with the checklist.</div>
+      <div class="step-arrow">→</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="pill-tag">Reviews</div>
+    <h2 class="section-title">What Collectors Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text">"Exactly what I needed for my Ascended Heroes binder. The placeholders look incredible printed — really clean and professional quality."</div>
+      <div class="t-author"><div class="t-avatar av1">JM</div><div><div class="t-name">Jake M.</div><div class="t-detail">Verified Buyer</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text">"Got my download link within seconds. The checklist makes it so easy to track which cards I still need. Worth every penny."</div>
+      <div class="t-author"><div class="t-avatar av2">SC</div><div><div class="t-name">Sarah C.</div><div class="t-detail">Verified Buyer</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text">"My binder has never looked this good. The placeholder images are high quality and fit perfectly in my sleeves. Highly recommend."</div>
+      <div class="t-author"><div class="t-avatar av3">TR</div><div><div class="t-name">Tyler R.</div><div class="t-detail">Verified Buyer</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="faq-bg" id="faq">
+  <div class="section">
+    <div class="section-header">
+      <div class="pill-tag">Questions</div>
+      <h2 class="section-title">Frequently Asked</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How will I receive my files? <span class="faq-icon">+</span></div>
+        <div class="faq-a">After purchase, you'll receive a confirmation email with a Google Drive download link. Simply click it to download your PDF files instantly.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are these physical cards? <span class="faq-icon">+</span></div>
+        <div class="faq-a">No. These are digital PDF files for you to print at home or at a print shop. No physical items are shipped.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What paper size do I need? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Files are optimized for both A4 and Letter (8.5" x 11") paper. Designed to fit perfectly in standard 9-pocket binder sleeves after printing.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I print multiple copies? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes! Once purchased, you can print the files as many times as needed for personal use. Files are not for redistribution or commercial use.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you offer refunds? <span class="faq-icon">+</span></div>
+        <div class="faq-a">All sales are final after the download link has been delivered. If you have any issues with your files, reach out and we'll make it right.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2 class="cta-title">Ready to organize your collection?</h2>
+  <p class="cta-desc">Download your Ascended Heroes bundle and transform your binder today — instantly.</p>
+  <a href="#products" class="btn-white">Get Instant Access →</a>
+</div>
+
+<footer>
+  <div class="footer-logo"><span class="logo-dot"></span>PokeVault</div>
+  <p class="footer-note">© 2025 PokeVault. Digital products for personal use only.</p>
+  <ul class="footer-links">
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
